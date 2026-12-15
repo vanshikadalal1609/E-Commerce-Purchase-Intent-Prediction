@@ -1,0 +1,20 @@
+{
+  "dataset_rows": 12330,
+  "feature_count": 17,
+  "best_model": "Random Forest",
+  "selection_metric": "PR-AUC with F1 tie-breaker",
+  "threshold": 0.5,
+  "test_size": 0.2,
+  "random_state": 42,
+  "test_rows": 2466,
+  "positive_rate_test": 0.1549067315490673,
+  "metrics": {
+    "model": "Random Forest",
+    "accuracy": 0.8994322789943228,
+    "precision": 0.6840659340659341,
+    "recall": 0.6518324607329843,
+    "f1": 0.6675603217158177,
+    "roc_auc": 0.9257268040719117,
+    "pr_auc": 0.7364907902390965
+  }
+}
