@@ -28,5 +28,7 @@ jobs:
           git add artifacts/model_comparison.csv artifacts/permutation_importance.csv artifacts/confusion_matrix.csv artifacts/classification_report.txt artifacts/metadata.json
           if ! git diff --cached --quiet; then
             git commit -m "Add measured model evaluation results"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
