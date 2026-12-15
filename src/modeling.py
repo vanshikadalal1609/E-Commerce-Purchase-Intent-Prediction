@@ -20,7 +20,7 @@ SEED = 42
 def build_preprocessor():
     num = Pipeline([("imputer",SimpleImputer(strategy="median")),("scaler",StandardScaler())])
     cat = Pipeline([("imputer",SimpleImputer(strategy="most_frequent")),("onehot",OneHotEncoder(handle_unknown="ignore"))])
-    return ColumnTransformer([("numeric",num,NUMERIC_COLUMNS),("categorical",cat,CATEGORICAL_COLUMNS)])
+    return ColumnTransformer([("numeric",num,NUMERIC_COLUMNS),("categorical",cat,CATEGORICAL_COLUMNS)], sparse_threshold=0.0)
 
 def model_candidates():
     return {
