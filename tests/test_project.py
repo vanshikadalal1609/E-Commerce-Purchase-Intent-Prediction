@@ -1,3 +1,4 @@
+import numpy as np
 from src.data import FEATURE_COLUMNS,TARGET
 from src.modeling import build_preprocessor,model_candidates,predict_session
 
@@ -17,7 +18,7 @@ def test_prediction_interface():
     class Fake:
         def predict_proba(self,x):
             assert list(x.columns)==FEATURE_COLUMNS
-            return [[0.75,0.25]]
+            return np.array([[0.75,0.25]])
     result=predict_session(Fake(),sample())
     assert 0.0<=result["probability"]<=1.0
     assert result["prediction"] is False
