@@ -1,0 +1,32 @@
+name: Test and train purchase-intent models
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Automated tests
+        run: pytest -q
+      - name: Download and validate UCI dataset
+        run: python -m src.data
+      - name: Train and evaluate all models
+        run: python -m src.modeling
+      - name: Commit measured model results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/model_comparison.csv artifacts/permutation_importance.csv artifacts/confusion_matrix.csv artifacts/classification_report.txt artifacts/metadata.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add measured model evaluation results"
+            git push
+          fi
